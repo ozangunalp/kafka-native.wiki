@@ -8,11 +8,11 @@ Version numbers in kafka-native are in the form x.y.z (e.g. 0.3.0).  The version
 
 To make a new release:
 
-1. Execute GitHub Action [https://github.com/ozangunalp/kafka-native/actions/workflows/prepare-release.yml](prepare-release) with `release-version` argument set to the next version number, e.g. `0.4.0`.  Set `dry-run` to false.
+1. Execute GitHub Action [prepare-release](https://github.com/ozangunalp/kafka-native/actions/workflows/prepare-release.yml) with `release-version` argument set to the next version number, e.g. `0.4.0`.  Set `dry-run` to false.
 1. The action will perform the Maven release and tag the result.
-1. Execute GitHub Action [https://github.com/ozangunalp/kafka-native/actions/workflows/deply-release.yml](deploy-release) with the `branch` argument set to the version number, e.g. `0.4.0`.
+1. Execute GitHub Action [deploy-release](https://github.com/ozangunalp/kafka-native/actions/workflows/deploy-release.yml) with the `branch` argument set to the version number, e.g. `0.4.0`.
 1. The action will perform the native builds of kafka and zookeeper, release the Maven artefacts to Maven Central and push the kafka and
-   zookeeper native images to [quay.io kafka-native](https://quay.io/repository/ogunalp/kafka-native) and [quay.io zookeeper-native].(https://quay.io/repository/ogunalp/zookeeper-native).
+   zookeeper native images to [quay.io kafka-native](https://quay.io/repository/ogunalp/kafka-native) and [quay.io zookeeper-native](https://quay.io/repository/ogunalp/zookeeper-native).
 1. Create the changelog (this step is currently manual and is run on the developer's machine)
 ```sh
 git checkout 0.4.0
