@@ -13,7 +13,7 @@ To make a new release:
 1. Execute GitHub Action [deploy-release](https://github.com/ozangunalp/kafka-native/actions/workflows/deploy-release.yml) with the `branch` argument set to the version number, e.g. `0.4.0`.
 1. The action will perform the native builds of kafka and zookeeper, release the Maven artefacts to Maven Central and push the kafka and
    zookeeper native images to [quay.io kafka-native](https://quay.io/repository/ogunalp/kafka-native) and [quay.io zookeeper-native](https://quay.io/repository/ogunalp/zookeeper-native).
-1. Create the changelog (this step is currently manual and is run on the developer's machine)
+1. Create the changelog (this step is currently manual and is run on the developer's machine).  You can add the  `JRELEASER_DEFAULT_GIT_REMOTE=xxxx` if the remote name for https://github.com/ozangunalp/kafka-native is something other than `origin`.
 ```sh
 git checkout 0.4.0
 JRELEASER_GITHUB_TOKEN=ghp_xxxxxx mvn -N jreleaser:release -Djreleaser.dry.run=false
